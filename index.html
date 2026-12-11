@@ -299,6 +299,10 @@ footer .f-brand{font-family:'Cinzel',serif;color:var(--gold);font-weight:700;mar
 .proof-handle{font-size:.87rem;margin:0;color:var(--muted);font-weight:500;}
 .proof-handle a{color:var(--gold);font-weight:700;}
 .proof-handle a:hover{text-decoration:underline;}
+.agentreel-card{background:linear-gradient(135deg,rgba(124,92,246,.10),transparent 55%),var(--surface2);}
+.agentreel-card::before{background:radial-gradient(70% 80% at 100% 0%,rgba(124,92,246,.20),transparent 60%);}
+.agentreel-logo{width:96px;height:96px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 24px rgba(124,92,246,.45));}
+.proof-card + .proof-card{margin-top:1.6rem;}
 
 /* ------- VIDEO CTA ROW ------- */
 .video-cta{display:flex;flex-wrap:wrap;gap:.65rem;}
@@ -381,6 +385,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .profile-facts dd{margin:0;color:var(--text);font-size:.98rem;line-height:1.55;}
 .profile-facts dd span{color:var(--muted);font-size:.9rem;}
 @media(max-width:700px){
+  .agentreel-logo{width:72px;height:72px;}
   .profile-card{grid-template-columns:1fr;gap:1.4rem;padding:1.2rem;}
   .profile-photo{max-width:320px;width:100%;margin:0 auto;}
 }
@@ -710,6 +715,33 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         <a href="https://x.com/QANAT_IO" target="_blank" rel="noopener">@QANAT_IO</a>
       </p>
     </div>
+    <!-- AgentReel beta-testing proof card (mirrors the QANAT card above) -->
+    <div class="proof-card agentreel-card reveal">
+      <div class="proof-head">
+        <img class="agentreel-logo" src="data:image/png;base64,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" alt="AgentReel logo" width="96" height="96">
+        <div class="proof-titles">
+          <div class="sec-eyebrow">Proof of Work</div>
+          <h2>AgentReel Beta <span class="gold">Testing</span></h2>
+        </div>
+      </div>
+      <p>I'm a beta tester for <strong>AgentReel</strong>, a video-generation product. My testing pass produced three tracked defect reports &mdash; <strong>AR-001</strong>, <strong>AR-002</strong> and <strong>AR-003</strong> &mdash; each one written up in the team's bug-report doc and backed by screenshot evidence in the shared testing folder.</p>
+      <div class="proof-tags">
+        <span class="stack-chip">AR-001</span>
+        <span class="stack-chip">AR-002</span>
+        <span class="stack-chip">AR-003</span>
+        <span class="stack-chip">Beta Testing</span>
+        <span class="stack-chip">Defect Reporting</span>
+        <span class="stack-chip">Screenshot Evidence</span>
+      </div>
+      <div class="proof-actions">
+        <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1fVTEgrzdeErEcLuPgs5nyxJXm2VwBMOK" target="_blank" rel="noopener">View Evidence Folder &#8599;</a>
+        <a class="btn btn-outline" href="https://docs.google.com/document/d/1BbTsD0ncPa-k6VGhImdpwLaOV4Zc7thSk-NhILvAyOo/edit" target="_blank" rel="noopener">Bug Report Doc &#8599;</a>
+      </div>
+      <p class="proof-handle">Want to reach the AgentReel team? Find them at
+        <a href="https://agentreel.ai" target="_blank" rel="noopener">agentreel.ai</a>
+      </p>
+    </div>
+
   </div>
 </div>
 
